@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Story Studio — Official Links</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="profile-header">
+      <div class="avatar-ring">
+        <div class="avatar" id="avatar">🐇</div>
+      </div>
+      <div class="name-row">
+        <h1 id="studio-name">Your Story Studio</h1>
+        <span class="verified-badge" id="verified-badge" title="Verified Creator">✓</span>
+      </div>
+      <p class="handle" id="studio-handle">@yourstorystudio</p>
+      <p class="tagline" id="studio-tagline"></p>
+      <div class="status-pill" id="now-playing"></div>
+      <nav class="social-row" id="social-row" aria-label="Social Links"></nav>
+    </header>
+
+    <section class="featured-card" id="featured-card"></section>
+
+    <section class="links-list" id="links-list" aria-label="Studio Links"></section>
+
+    <footer class="footer">
+      <button class="share-page-btn" id="share-page-btn" type="button">Share Studio Page</button>
+      <p class="footer-note">Hosted for $0 · Built with Story Studio Kit</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Link copied!</div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
