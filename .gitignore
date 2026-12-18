@@ -1,0 +1,12 @@
+# Secrets — never commit these. config.js is public; keep real secrets in .env locally.
+.env
+.env.*
+!.env.example
+
+# Dependencies / tooling
+node_modules/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log

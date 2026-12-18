@@ -2,15 +2,27 @@
   const cfg = window.STUDIO_CONFIG;
   if (!cfg) return;
 
-  if (cfg.accentColor) {
+  // Only accept a plain hex colour so a bad config value cannot break the CSS.
+  if (typeof cfg.accentColor === "string" && /^#[0-9a-fA-F]{3,8}$/.test(cfg.accentColor)) {
     document.documentElement.style.setProperty("--accent", cfg.accentColor);
   }
 
-  document.title = `${cfg.studioName} — Official Links`;
-  document.getElementById("avatar").textContent = cfg.avatarEmoji || "🎬";
-  document.getElementById("studio-name").textContent = cfg.studioName;
-  document.getElementById("studio-handle").textContent = cfg.handle;
-  document.getElementById("studio-tagline").textContent = cfg.tagline;
+  // Only allow web-safe link schemes; anything else (e.g. javascript:) is dropped.
+  function safeUrl(url) {
+    try {
+      const parsed = new URL(url, window.location.href);
+      return ["http:", "https:", "mailto:"].includes(parsed.protocol) ? parsed.href : "#";
+    } catch {
+      return "#";
+    }
+  }
+
+  const studioName = cfg.studioName || "Obsidian Fox Studios";
+  document.title = `${studioName} — Official Links`;
+  document.getElementById("avatar").textContent = cfg.avatarEmoji || "🦊";
+  document.getElementById("studio-name").textContent = studioName;
+  document.getElementById("studio-handle").textContent = cfg.handle || "";
+  document.getElementById("studio-tagline").textContent = cfg.tagline || "";
 
   const badge = document.getElementById("verified-badge");
   if (!cfg.verified) badge.style.display = "none";
@@ -24,25 +36,47 @@
 
   const iconLabels = { yt: "YT", ig: "IG", tt: "TT", pt: "PT" };
   const socialRow = document.getElementById("social-row");
-  (cfg.socials || []).forEach((s) => {
+  (Array.isArray(cfg.socials) ? cfg.socials : []).forEach((s) => {
+    if (!s || !s.url) return;
+    const name = s.name || "Link";
     const a = document.createElement("a");
     a.className = "social-btn";
-    a.href = s.url;
+    a.href = safeUrl(s.url);
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.title = s.name;
-    a.textContent = iconLabels[s.icon] || s.name.slice(0, 2).toUpperCase();
+    a.title = name;
+    a.setAttribute("aria-label", name);
+    a.textContent = iconLabels[s.icon] || name.slice(0, 2).toUpperCase();
     socialRow.appendChild(a);
   });
 
+  // Build nodes with textContent instead of innerHTML so config text
+  // containing <, > or quotes cannot break markup or inject HTML.
   const featuredEl = document.getElementById("featured-card");
-  if (cfg.featured) {
-    featuredEl.innerHTML = `
-      <span class="featured-badge">${cfg.featured.badge}</span>
-      <h2>${cfg.featured.title}</h2>
-      <p>${cfg.featured.description}</p>
-      <a class="featured-cta" href="${cfg.featured.url}" target="_blank" rel="noopener noreferrer">${cfg.featured.cta}</a>
-    `;
+  if (cfg.featured && cfg.featured.title) {
+    if (cfg.featured.badge) {
+      const badgeEl = document.createElement("span");
+      badgeEl.className = "featured-badge";
+      badgeEl.textContent = cfg.featured.badge;
+      featuredEl.appendChild(badgeEl);
+    }
+    const heading = document.createElement("h2");
+    heading.textContent = cfg.featured.title;
+    featuredEl.appendChild(heading);
+    if (cfg.featured.description) {
+      const desc = document.createElement("p");
+      desc.textContent = cfg.featured.description;
+      featuredEl.appendChild(desc);
+    }
+    if (cfg.featured.url) {
+      const cta = document.createElement("a");
+      cta.className = "featured-cta";
+      cta.href = safeUrl(cfg.featured.url);
+      cta.target = "_blank";
+      cta.rel = "noopener noreferrer";
+      cta.textContent = cfg.featured.cta || "Watch Now";
+      featuredEl.appendChild(cta);
+    }
   } else {
     featuredEl.style.display = "none";
   }
@@ -56,30 +90,54 @@
   }
 
   const linksList = document.getElementById("links-list");
-  (cfg.links || []).forEach((item) => {
+  (Array.isArray(cfg.links) ? cfg.links : []).forEach((item) => {
+    if (!item || !item.title || !item.url) return;
+    const url = safeUrl(item.url);
     const card = document.createElement("div");
     card.className = "link-card" + (item.highlight ? " highlight" : "");
 
-    const badgeHtml = item.badge ? `<span class="link-badge">${item.badge}</span>` : "";
-    card.innerHTML = `
-      <a class="link-main" href="${item.url}" target="_blank" rel="noopener noreferrer">
-        <div class="link-title-row">
-          <span class="link-title">${item.title}</span>
-          ${badgeHtml}
-        </div>
-        ${item.subtitle ? `<div class="link-sub">${item.subtitle}</div>` : ""}
-      </a>
-      <button class="copy-btn" type="button" title="Copy link">Copy</button>
-    `;
+    const main = document.createElement("a");
+    main.className = "link-main";
+    main.href = url;
+    main.target = "_blank";
+    main.rel = "noopener noreferrer";
 
-    card.querySelector(".copy-btn").addEventListener("click", async () => {
+    const titleRow = document.createElement("span");
+    titleRow.className = "link-title-row";
+    const title = document.createElement("span");
+    title.className = "link-title";
+    title.textContent = item.title;
+    titleRow.appendChild(title);
+    if (item.badge) {
+      const linkBadge = document.createElement("span");
+      linkBadge.className = "link-badge";
+      linkBadge.textContent = item.badge;
+      titleRow.appendChild(linkBadge);
+    }
+    main.appendChild(titleRow);
+    if (item.subtitle) {
+      const sub = document.createElement("div");
+      sub.className = "link-sub";
+      sub.textContent = item.subtitle;
+      main.appendChild(sub);
+    }
+    card.appendChild(main);
+
+    const copyBtn = document.createElement("button");
+    copyBtn.className = "copy-btn";
+    copyBtn.type = "button";
+    copyBtn.title = "Copy link";
+    copyBtn.setAttribute("aria-label", `Copy link: ${item.title}`);
+    copyBtn.textContent = "Copy";
+    copyBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(item.url);
+        await navigator.clipboard.writeText(url);
         showToast("Link copied!");
       } catch {
-        showToast(item.url);
+        showToast(url);
       }
     });
+    card.appendChild(copyBtn);
 
     linksList.appendChild(card);
   });
@@ -88,9 +146,12 @@
     const url = window.location.href;
     if (navigator.share) {
       try {
-        await navigator.share({ title: cfg.studioName, url });
+        await navigator.share({ title: studioName, url });
         return;
-      } catch {}
+      } catch (err) {
+        // User dismissed the share sheet: don't fall through to copying.
+        if (err && err.name === "AbortError") return;
+      }
     }
     try {
       await navigator.clipboard.writeText(url);
