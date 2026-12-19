@@ -5,7 +5,7 @@ window.STUDIO_CONFIG = {
   "verified": true,
   "avatarEmoji": "🦊",
   "tagline": "Original animated stories 🎬 · Mystery, sci-fi & dark worlds, zero filler",
-  "nowPlaying": "Featured: SYSTEM ERROR: THE LAST MEMORY",
+  "nowPlaying": "New: ~31s short mode (hindi_short / english_short) + movies-view- Bollywood scene reels",
   "accentColor": "#ff2e4c",
   "socials": [
     {
@@ -68,5 +68,80 @@ window.STUDIO_CONFIG = {
       "url": "https://buymeacoffee.com/obsidianfoxstudios",
       "badge": ""
     }
-  ]
+  ],
+  "whatsNew": [
+    {
+        "title": "Short mode — ~31 seconds",
+        "text": "hindi_short and english_short: quick dilemma stories in Hindi or English, built free with no PC and no subscription. Ready in roblox-story-generator PR #6, test render after merge."
+    },
+    {
+        "title": "movies-view- is live",
+        "text": "Daily 29–45s Bollywood scene reels with original dialogue and a Hinglish caption. Every draft goes to Telegram first — nothing publishes without approval."
+    }
+],
+  "repos": [
+    {
+        "name": "roblox-story-generator",
+        "badge": "IN THIS TOWN · SHORT MODE",
+        "generates": "“In This Town” vertical stories — Hindi kids narration (~100s) and English versions, Oggy-style Hindi dialogue cartoons, plus the new hindi_short / english_short dilemma stories at ~31s.",
+        "format": "9:16 · Hindi + English · Telegram draft",
+        "url": "https://github.com/bhajhonny/roblox-story-generator"
+    },
+    {
+        "name": "movies-view-",
+        "badge": "NEW · BOLLYWOOD SCENES",
+        "generates": "29–45s Bollywood scene reels with the original dialogue, a small “:)” overlay and a Hinglish caption. No narration, no stock footage.",
+        "format": "9:16 · daily reel · Telegram approval first",
+        "url": "https://github.com/bhajhonny/movies-view-"
+    },
+    {
+        "name": "movie",
+        "badge": "MOVIE RECAP",
+        "generates": "Hindi movie-recap reels built from original trailer clips, with each background scene matched to the script beat and Devanagari captions.",
+        "format": "9:16 · Hindi narration · real clips only",
+        "url": "https://github.com/bhajhonny/movie"
+    },
+    {
+        "name": "autoshorts",
+        "badge": "EDITS",
+        "generates": "Marvel, anime, villain, Bollywood-romance and Hindi meme-cartoon edits, cut to trending Shorts music where possible.",
+        "format": "9:16 · beat-sync edits · Publish approval",
+        "url": "https://github.com/bhajhonny/autoshorts"
+    },
+    {
+        "name": "story-studio-kit",
+        "badge": "COMEDY + MEME",
+        "generates": "Comedy-clip reels and original Hindi meme cartoons in a daily automatic rotation.",
+        "format": "9:16 · Hindi · daily",
+        "url": "https://github.com/bhajhonny/story-studio-kit"
+    },
+    {
+        "name": "Autosport-s-",
+        "badge": "HINDI STORIES",
+        "generates": "Three Hindi story-animation styles from one shared story, plus a cinematic 2D stickman format with word-highlight Devanagari captions.",
+        "format": "9:16 · Hindi only · stickman + story styles",
+        "url": "https://github.com/bhajhonny/Autosport-s-"
+    },
+    {
+        "name": "AutoShorts-AI-4.0",
+        "badge": "BLENDER",
+        "generates": "Blender-based story shorts pipeline — 3D-rendered vertical stories on free runners.",
+        "format": "9:16 · Blender · free render",
+        "url": "https://github.com/bhajhonny/AutoShorts-AI-4.0"
+    },
+    {
+        "name": "curiobot-3d-studio",
+        "badge": "3D STUDIO",
+        "generates": "3D studio project — the web-studio side of the pipeline family, kept ready to deploy when needed.",
+        "format": "Web app · 3D",
+        "url": "https://github.com/bhajhonny/curiobot-3d-studio"
+    },
+    {
+        "name": "obsidian-fox-studios",
+        "badge": "THIS PAGE",
+        "generates": "This link page plus the engines catalog: every studio repo and every checked “In This Town” engine, in one place.",
+        "format": "Static page · $0 hosting · registry",
+        "url": "https://github.com/bhajhonny/obsidian-fox-studios"
+    }
+]
 };

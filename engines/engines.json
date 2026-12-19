@@ -1,1 +1,151 @@
-{"engines":[{"cost":"free (GitHub Actions)","doc":"own-generator.md","engine":"Remotion + three.js, 20-shard GitHub Actions","id":"own-roblox-story-generator","input":"Daily rotation / topic, Hindi kids script","licence":"own code","name":"bhajhonny/roblox-story-generator (own, live)","output":"96.95s vertical MP4, Telegram delivery","render_where":"GitHub Actions, measured 9m15s on 2026-12-19 run #29","repo":"https://github.com/bhajhonny/roblox-story-generator","status":"live, town-look upgrade merged PR #1 (346452f)","voice":"edge-tts hi-IN-SwaraNeural (Hindi ready)"},{"cost":"free, no API keys / paid plan claimed","doc":"hackerlolord-roblox-shorts.md","engine":"three.js agent skill (ZIP), lip-sync block characters","id":"hackerlolord-roblox-shorts-skill-suite","input":"One idea line; agent offers 6 ideas, user approves script/stills","licence":"MIT","name":"hackerlolord/roblox-shorts-skill-suite","output":"out/video.mp4, 25-120s story formats, word captions, music/SFX","render_where":"Local PC / free agent","repo":"https://github.com/hackerlolord/roblox-shorts-skill-suite","status":"not yet audited/tested by us","voice":"Kokoro local / Google AI Studio (English; Hindi needs edge-tts swap)"},{"cost":"free engine; designed around Claude Code","doc":"playlikemen-roblox-reels.md","engine":"three.js inside Remotion, no GPU needed","id":"playlikemen-roblox-reels-skill","input":"Claude Code skill prompt / worked example build.sh","licence":"MIT","name":"playlikemen/roblox-reels-skill","output":"30-60s narrated In This Town reel, word-synced captions, QA report","render_where":"Local machine","repo":"https://github.com/playlikemen/roblox-reels-skill","status":"reviewed, not integrated","voice":"Kokoro local (English; Hindi needs swap)"},{"cost":"free except Claude Pro in README flow; manual plan.json bypasses it","doc":"town-story-engine.md","engine":"Blender 5.3, 33 bundled characters, plan.json staging","id":"cocajola-town-story-engine","input":"Idea or script; plan.json per sentence (where/who/action per word)","licence":"MIT code/docs; bundled Roblox assets keep Roblox/creator terms - do not copy assets","name":"CocajolaOffical/town-story-engine","output":"bounce/clips/<name>/out.mp4, 1080x1920, one-word captions","render_where":"Local GPU PC only in practice","repo":"https://github.com/CocajolaOffical/town-story-engine","status":"tested 2026-12-19: audit clean, ~78s/frame CPU at 540x960, NO-GO for GitHub Actions; look rules borrowed into own generator","voice":"edge-tts free (Hindi voice is a settings change), Kokoro, optional ElevenLabs"},{"cost":"free, no paid inference API","doc":"in-this-town-ai-studio.md","engine":"Qwen3-1.7B open model writes story/plan, Blender Town Story Engine renders","id":"in-this-town-ai-studio","input":"One town rule idea","licence":"based on MIT town-story-engine; asset terms apply","name":"MohammedRiyashB/in-this-town-ai-studio (HF Space Earthaioa/aivideogen)","output":"45-60s, 1080x1920 24fps MP4 with word captions, SFX, music","render_where":"Hugging Face free Space (CPU Blender may exceed runtime limits)","repo":"https://github.com/MohammedRiyashB/in-this-town-ai-studio","space":"https://huggingface.co/spaces/Earthaioa/aivideogen","status":"reviewed, not tested by us","voice":"Microsoft Edge TTS free"}],"name":"Obsidian Fox Studios - In This Town engine registry","note":"Registry only. Third-party code/assets are NOT copied into this repo: upstream repos stay the source of truth (licence, size and updates). Each entry pins what was checked and how output is produced.","updated":"2026-12-19"}
+{
+  "engines": [
+    {
+      "cost": "free (GitHub Actions)",
+      "doc": "own-generator.md",
+      "engine": "Remotion + three.js, 20-shard GitHub Actions",
+      "id": "own-roblox-story-generator",
+      "input": "Daily rotation / topic, Hindi kids script",
+      "licence": "own code",
+      "name": "bhajhonny/roblox-story-generator (own, live)",
+      "output": "~100s Hindi/English vertical MP4, Oggy Hindi-dialogue cartoons, and new ~31s short mode (hindi_short/english_short dilemma stories, PR #6 ready, test render after merge); Telegram delivery",
+      "render_where": "GitHub Actions, measured 9m15s on 2026-12-19 run #29",
+      "repo": "https://github.com/bhajhonny/roblox-story-generator",
+      "status": "live; short mode ready in PR #6 (not yet merged)",
+      "voice": "edge-tts hi-IN-SwaraNeural (Hindi ready)",
+      "formats": [
+        "hindi_kids (~100s)",
+        "english (~100s)",
+        "oggy_dialogue (Hindi, no narrator)",
+        "hindi_short (~31s)",
+        "english_short (~31s)"
+      ]
+    },
+    {
+      "cost": "free, no API keys / paid plan claimed",
+      "doc": "hackerlolord-roblox-shorts.md",
+      "engine": "three.js agent skill (ZIP), lip-sync block characters",
+      "id": "hackerlolord-roblox-shorts-skill-suite",
+      "input": "One idea line; agent offers 6 ideas, user approves script/stills",
+      "licence": "MIT",
+      "name": "hackerlolord/roblox-shorts-skill-suite",
+      "output": "out/video.mp4, 25-120s story formats, word captions, music/SFX",
+      "render_where": "Local PC / free agent",
+      "repo": "https://github.com/hackerlolord/roblox-shorts-skill-suite",
+      "status": "tested 2026-12-19 (successor hackrloylord/roblox-shorts-skill-updated-v1.1): ~11.2s/frame CPU, NO-GO for free GitHub Actions; borrow concepts only",
+      "voice": "Kokoro local / Google AI Studio (English; Hindi needs edge-tts swap)"
+    },
+    {
+      "cost": "free engine; designed around Claude Code",
+      "doc": "playlikemen-roblox-reels.md",
+      "engine": "three.js inside Remotion, no GPU needed",
+      "id": "playlikemen-roblox-reels-skill",
+      "input": "Claude Code skill prompt / worked example build.sh",
+      "licence": "MIT",
+      "name": "playlikemen/roblox-reels-skill",
+      "output": "30-60s narrated In This Town reel, word-synced captions, QA report",
+      "render_where": "Local machine",
+      "repo": "https://github.com/playlikemen/roblox-reels-skill",
+      "status": "reviewed, not integrated",
+      "voice": "Kokoro local (English; Hindi needs swap)"
+    },
+    {
+      "cost": "free except Claude Pro in README flow; manual plan.json bypasses it",
+      "doc": "town-story-engine.md",
+      "engine": "Blender 5.3, 33 bundled characters, plan.json staging",
+      "id": "cocajola-town-story-engine",
+      "input": "Idea or script; plan.json per sentence (where/who/action per word)",
+      "licence": "MIT code/docs; bundled Roblox assets keep Roblox/creator terms - do not copy assets",
+      "name": "CocajolaOffical/town-story-engine",
+      "output": "bounce/clips/<name>/out.mp4, 1080x1920, one-word captions",
+      "render_where": "Local GPU PC only in practice",
+      "repo": "https://github.com/CocajolaOffical/town-story-engine",
+      "status": "tested 2026-12-19: audit clean, ~78s/frame CPU at 540x960, NO-GO for GitHub Actions; look rules borrowed into own generator",
+      "voice": "edge-tts free (Hindi voice is a settings change), Kokoro, optional ElevenLabs"
+    },
+    {
+      "cost": "free, no paid inference API",
+      "doc": "in-this-town-ai-studio.md",
+      "engine": "Qwen3-1.7B open model writes story/plan, Blender Town Story Engine renders",
+      "id": "in-this-town-ai-studio",
+      "input": "One town rule idea",
+      "licence": "based on MIT town-story-engine; asset terms apply",
+      "name": "MohammedRiyashB/in-this-town-ai-studio (HF Space Earthaioa/aivideogen)",
+      "output": "45-60s, 1080x1920 24fps MP4 with word captions, SFX, music",
+      "render_where": "Hugging Face free Space (CPU Blender may exceed runtime limits)",
+      "repo": "https://github.com/MohammedRiyashB/in-this-town-ai-studio",
+      "space": "https://huggingface.co/spaces/Earthaioa/aivideogen",
+      "status": "reviewed, not tested by us",
+      "voice": "Microsoft Edge TTS free"
+    }
+  ],
+  "name": "Obsidian Fox Studios - In This Town engine registry",
+  "note": "Registry only. Third-party code/assets are NOT copied into this repo: upstream repos stay the source of truth (licence, size and updates). Each entry pins what was checked and how output is produced.",
+  "updated": "2026-12-20",
+  "studio_repos": [
+    {
+      "name": "bhajhonny/roblox-story-generator",
+      "repo": "https://github.com/bhajhonny/roblox-story-generator",
+      "generates": "“In This Town” vertical stories — Hindi kids narration (~100s) and English versions, Oggy-style Hindi dialogue cartoons, plus the new hindi_short / english_short dilemma stories at ~31s.",
+      "format": "9:16 · Hindi + English · Telegram draft"
+    },
+    {
+      "name": "bhajhonny/movies-view-",
+      "repo": "https://github.com/bhajhonny/movies-view-",
+      "generates": "29–45s Bollywood scene reels with the original dialogue, a small “:)” overlay and a Hinglish caption. No narration, no stock footage.",
+      "format": "9:16 · daily reel · Telegram approval first"
+    },
+    {
+      "name": "bhajhonny/movie",
+      "repo": "https://github.com/bhajhonny/movie",
+      "generates": "Hindi movie-recap reels built from original trailer clips, with each background scene matched to the script beat and Devanagari captions.",
+      "format": "9:16 · Hindi narration · real clips only"
+    },
+    {
+      "name": "bhajhonny/autoshorts",
+      "repo": "https://github.com/bhajhonny/autoshorts",
+      "generates": "Marvel, anime, villain, Bollywood-romance and Hindi meme-cartoon edits, cut to trending Shorts music where possible.",
+      "format": "9:16 · beat-sync edits · Publish approval"
+    },
+    {
+      "name": "bhajhonny/story-studio-kit",
+      "repo": "https://github.com/bhajhonny/story-studio-kit",
+      "generates": "Comedy-clip reels and original Hindi meme cartoons in a daily automatic rotation.",
+      "format": "9:16 · Hindi · daily"
+    },
+    {
+      "name": "bhajhonny/Autosport-s-",
+      "repo": "https://github.com/bhajhonny/Autosport-s-",
+      "generates": "Three Hindi story-animation styles from one shared story, plus a cinematic 2D stickman format with word-highlight Devanagari captions.",
+      "format": "9:16 · Hindi only · stickman + story styles"
+    },
+    {
+      "name": "bhajhonny/AutoShorts-AI-4.0",
+      "repo": "https://github.com/bhajhonny/AutoShorts-AI-4.0",
+      "generates": "Blender-based story shorts pipeline — 3D-rendered vertical stories on free runners.",
+      "format": "9:16 · Blender · free render"
+    },
+    {
+      "name": "bhajhonny/curiobot-3d-studio",
+      "repo": "https://github.com/bhajhonny/curiobot-3d-studio",
+      "generates": "3D studio project — the web-studio side of the pipeline family, kept ready to deploy when needed.",
+      "format": "Web app · 3D"
+    },
+    {
+      "name": "bhajhonny/obsidian-fox-studios",
+      "repo": "https://github.com/bhajhonny/obsidian-fox-studios",
+      "generates": "This link page plus the engines catalog: every studio repo and every checked “In This Town” engine, in one place.",
+      "format": "Static page · $0 hosting · registry"
+    }
+  ],
+  "whats_new": [
+    {
+      "title": "short mode",
+      "detail": "hindi_short/english_short ~31s dilemma stories in roblox-story-generator, PR #6 ready, free/no-PC/no-subscription"
+    },
+    {
+      "title": "movies-view-",
+      "detail": "daily 29-45s Bollywood scene reels, original dialogue, Hinglish caption, Telegram approval before publish"
+    }
+  ]
+}

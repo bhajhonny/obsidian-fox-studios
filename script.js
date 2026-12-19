@@ -142,6 +142,61 @@
     linksList.appendChild(card);
   });
 
+
+  // What's new + repo catalog, built with textContent like the rest.
+  const newsGrid = document.getElementById("whats-new");
+  (Array.isArray(cfg.whatsNew) ? cfg.whatsNew : []).forEach((item) => {
+    if (!item || !item.title) return;
+    const card = document.createElement("article");
+    card.className = "news-card";
+    const h = document.createElement("h3");
+    h.textContent = item.title;
+    card.appendChild(h);
+    if (item.text) {
+      const p = document.createElement("p");
+      p.textContent = item.text;
+      card.appendChild(p);
+    }
+    newsGrid.appendChild(card);
+  });
+
+  const repoGrid = document.getElementById("repo-grid");
+  (Array.isArray(cfg.repos) ? cfg.repos : []).forEach((repo) => {
+    if (!repo || !repo.name) return;
+    const card = document.createElement("article");
+    card.className = "repo-card";
+    if (repo.badge) {
+      const b = document.createElement("span");
+      b.className = "repo-badge";
+      b.textContent = repo.badge;
+      card.appendChild(b);
+    }
+    const h = document.createElement("h3");
+    h.textContent = repo.name;
+    card.appendChild(h);
+    if (repo.generates) {
+      const p = document.createElement("p");
+      p.textContent = repo.generates;
+      card.appendChild(p);
+    }
+    if (repo.format) {
+      const f = document.createElement("p");
+      f.className = "repo-format";
+      f.textContent = repo.format;
+      card.appendChild(f);
+    }
+    if (repo.url) {
+      const a = document.createElement("a");
+      a.className = "repo-link";
+      a.href = safeUrl(repo.url);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "View repo →";
+      card.appendChild(a);
+    }
+    repoGrid.appendChild(card);
+  });
+
   document.getElementById("share-page-btn").addEventListener("click", async () => {
     const url = window.location.href;
     if (navigator.share) {
