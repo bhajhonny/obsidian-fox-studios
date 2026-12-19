@@ -10,3 +10,8 @@
   (brick school, saturated sky, pavement/road staging, lantern lamps,
   clothing layers). No copied assets. Merged PR #1, merge commit `346452f`.
 - Cost: free. This is the daily automatic pipeline.
+
+- Formats: Hindi kids (~100s), English versions, Oggy-style Hindi dialogue
+  (no narrator), and short mode — `hindi_short` / `english_short`, ~31s
+  dilemma stories, free with no PC and no subscription (PR #6 ready,
+  workflow options + test render after merge).
