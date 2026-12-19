@@ -25,3 +25,12 @@ use full `https://` URLs.
 
 Open `index.html` in a browser, or serve the folder with any static
 host (e.g. GitHub Pages: Settings → Pages → deploy from `main`, root).
+
+## In This Town engines
+
+Free "In this town..." Roblox-style video engines we have checked are
+catalogued in [`engines/README.md`](engines/README.md), with a
+machine-readable registry in [`engines/engines.json`](engines/engines.json).
+This is a registry only — third-party code and assets are not copied into
+this repo; each entry links to its upstream repo with licence, output,
+cost and test status.
